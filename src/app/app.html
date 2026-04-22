@@ -1,0 +1,74 @@
+<main class="container">
+  <header class="header">
+    <h1>Fotos</h1>
+  </header>
+
+  <!-- BOTÓN FLOTANTE -->
+  <button class="btn-abrir-formulario" (click)="abrirFormulario()"><b>+</b></button>
+
+  <h2>Total de Likes: ❤️ {{ totalLikes }}</h2>
+
+  <!-- fotoS -->
+  <section class="grid">
+    <app-foto
+      *ngFor="let t of fotos"
+      [foto]="t"
+      (like)="darLike(t)"
+      (ver)="abrirfoto(t)"
+      (eliminar)="eliminarFoto($event)"
+    >
+    </app-foto>
+  </section>
+
+  <!-- MODAL FORMULARIO -->
+  <div
+    class="modal"
+    *ngIf="modalFormularioAbierto"
+    (click)="cerrarFormulario()"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="titulo-formulario"
+  >
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <button class="cerrar-x" (click)="cerrarFormulario()">✕</button>
+
+      <div class="form">
+        <h2 id="titulo-formulario">Crear foto</h2>
+
+        <label>Nombre</label>
+        <input
+          type="text"
+          [ngModel]="nombre"
+          (ngModelChange)="nombre = limitarCaracteres($event, 50)"
+          maxlength="50"
+        />
+        <small>{{ nombre ? nombre.length : 0 }} / 50 caracteres</small>
+        <span class="error" *ngIf="errorNombre">{{ errorNombre }}</span>
+
+        <label>URL de la imagen (opcional)</label>
+        <input type="text" [(ngModel)]="imagen" />
+
+        <button (click)="agregar()">Agregar foto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL VER foto -->
+  <div
+    class="modal"
+    *ngIf="fotoSeleccionada"
+    (click)="cerrarModal()"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="titulo-foto"
+  >
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <button class="cerrar-x" (click)="cerrarModal()">✕</button>
+      <img [src]="fotoSeleccionada.imagen" [alt]="fotoSeleccionada.nombre" />
+      <h2 id="titulo-foto">{{ fotoSeleccionada.nombre }}</h2>
+      <p>❤️ {{ fotoSeleccionada.likes }}</p>
+    </div>
+  </div>
+</main>
+
+<router-outlet />
