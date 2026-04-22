@@ -4,6 +4,12 @@
 
 ---
 
+##Web Page Deployed
+
+- https://fotos-angular.netlify.app/
+
+---
+
 ## Screenshots
 
 <img src="./src/app/img/main.png" alt="Captura" width="500" />
